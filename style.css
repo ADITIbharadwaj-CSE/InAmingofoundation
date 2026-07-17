@@ -1,0 +1,562 @@
+/* -------------------------------------------------------------
+   INAMIGOS FOUNDATION LANDING PAGE DESIGN STYLESHEET
+   Architecture: High-Fidelity Responsive Interactive Matrix
+------------------------------------------------------------- */
+
+/* 1. Global Reset & Token Initialization */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --primary-slate: #0F172A;      
+    --accent-blue: #1E40AF;        
+    --accent-gold: #D97706;        
+    --body-dark: #1E293B;          
+    --text-muted: #64748B;         
+    --bg-light: #F8FAFC;           
+    --bg-white: #FFFFFF;           
+    --border-slate: #E2E8F0;       
+    --font-stack: 'Plus Jakarta Sans', -apple-system, system-ui, sans-serif;
+    --transition-fast: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-stack);
+    color: var(--body-dark);
+    background-color: var(--bg-white);
+    line-height: 1.5;
+    font-size: 16px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.context-badge {
+    display: inline-block;
+    background-color: #DBEAFE;
+    color: var(--accent-blue);
+    padding: 0.35rem 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    border-radius: 50px;
+    margin-bottom: 1.25rem;
+}
+
+/* 2. Top Info Strip */
+.top-info-strip {
+    background-color: var(--primary-slate);
+    color: #F1F5F9;
+    padding: 0.5rem 0;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border-bottom: 1px solid #1E293B;
+}
+
+.strip-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.font-sizer button {
+    background: #334155;
+    color: white;
+    border: none;
+    padding: 1px 8px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-weight: 700;
+}
+
+/* 3. Navigation Header Layer - SOLID PITCH BLACK BACKGROUND */
+.main-header {
+    background-color: #000000; 
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #111827;
+}
+
+.header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo-area { display: flex; align-items: center; }
+
+.brand-logo {
+    height: 52px;
+    width: auto;
+    display: block;
+    object-fit: contain;
+}
+
+.navigation-deck ul {
+    display: flex;
+    list-style: none;
+    align-items: center;
+    gap: 2rem;
+}
+
+.navigation-deck a {
+    text-decoration: none;
+    color: #F8FAFC;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: var(--transition-fast);
+}
+
+.navigation-deck a:hover { color: #38BDF8; }
+
+.navigation-deck .cta-nav {
+    background-color: var(--accent-blue);
+    color: white;
+    padding: 0.55rem 1.25rem;
+    border-radius: 6px;
+}
+
+.navigation-deck .cta-nav:hover { background-color: var(--accent-gold); }
+
+/* 4. Refined Hero Canvas */
+.hero-canvas {
+    position: relative;
+    background: url('hero-bg.jpeg') center/cover no-repeat; 
+    background-color: #090D16;
+    color: white;
+    min-height: 70vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 0;
+}
+
+.canvas-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(9, 13, 22, 0.55) 0%, rgba(15, 23, 42, 0.8) 100%);
+    z-index: 1;
+}
+
+.canvas-content-box {
+    position: relative;
+    z-index: 2;
+    max-width: 850px;
+}
+
+.canvas-badge {
+    color: #60A5FA;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-bottom: 1rem;
+}
+
+.master-brand-title {
+    font-size: 4.5rem;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+    color: #FFFFFF;
+    margin-bottom: 0.5rem;
+}
+
+.sparkle-subtitle {
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+    background: linear-gradient(to right, #ffffff 20%, #fcd34d 40%, #fbbf24 60%, #ffffff 80%);
+    background-size: 200% auto;
+    color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    animation: textShine 4s linear infinite;
+}
+
+@keyframes textShine { to { background-position: 200% center; } }
+
+.canvas-lead-text {
+    font-size: 1.2rem;
+    line-height: 1.7;
+    color: #E2E8F0;
+    margin-bottom: 2.5rem;
+    max-width: 750px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.canvas-action-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+.btn {
+    display: inline-block;
+    padding: 0.85rem 2.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: var(--transition-fast);
+    font-size: 1rem;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-gold {
+    background-color: var(--accent-gold);
+    color: white;
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.3);
+}
+
+.btn-gold:hover { background-color: #b45309; transform: translateY(-2px); }
+
+.btn-outline {
+    background-color: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+}
+
+.btn-outline:hover {
+    border-color: white;
+    background-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
+
+/* 5. Institutional Overview Section Layout */
+.about-deck {
+    padding: 6rem 0;
+    background-color: var(--bg-white);
+}
+
+.about-grid-matrix {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 5rem;
+    align-items: stretch;
+}
+
+.about-text-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    padding: 1rem 0;
+}
+
+.about-text-column h3 {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--primary-slate);
+    margin-bottom: 1.25rem;
+}
+
+.about-text-column p {
+    font-size: 1.1rem;
+    line-height: 1.75;
+    color: var(--body-dark);
+    margin-bottom: 1rem;
+}
+
+.about-extra-lead { font-weight: 500; color: var(--text-muted); }
+
+.legal-badge-strip {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: auto;
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+.about-graphic-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.animate-subtle-float { animation: visualFloat 4s ease-in-out infinite; }
+@keyframes visualFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+
+/* FIXED GOLD GLOW HALO SHINE CARD ENGINE */
+.gold-shine-card {
+    position: relative;
+    background: #fff;
+    padding: 3px;
+    z-index: 1;
+    border-radius: 12px;
+}
+
+.gold-shine-card::before {
+    content: '';
+    position: absolute;
+    top: -2px; left: -2px; right: -2px; bottom: -2px;
+    background: linear-gradient(45deg, #fbbf24, #d97706, #fef08a, #d97706, #fbbf24);
+    background-size: 400% 400%;
+    border-radius: 14px;
+    z-index: -1;
+    animation: goldGlowEffect 5s ease infinite;
+    opacity: 0.95;
+    box-shadow: 0 0 25px rgba(217, 119, 6, 0.45);
+}
+
+@keyframes goldGlowEffect { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+.img-fit-frame { width: 100%; height: auto !important; overflow: visible !important; }
+
+.img-fit-frame img {
+    width: 100%;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block;
+    border-radius: 10px;
+}
+
+.graphic-caption-block {
+    background-color: var(--primary-slate);
+    color: white;
+    padding: 1.25rem 1.75rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.1);
+    margin-top: 1.5rem;
+}
+
+.graphic-caption-block h4 { font-size: 1.5rem; font-weight: 800; color: #60A5FA; margin-bottom: 0.25rem; }
+
+/* 6. Isolated 6 Projects Pillar Grid Section & Compact Sizing Fix */
+.pillars-deck {
+    background: radial-gradient(circle at 10% 20%, rgba(248, 250, 252, 1) 0%, rgba(241, 245, 249, 1) 90%);
+    padding: 6rem 0;
+    border-top: 1px solid var(--border-slate);
+    border-bottom: 1px solid var(--border-slate);
+    position: relative;
+}
+
+.pillars-deck::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background-image: radial-gradient(rgba(30, 64, 175, 0.03) 1px, transparent 0);
+    background-size: 24px 24px; pointer-events: none;
+}
+
+.center-head-block { text-align: center; max-width: 750px; margin: 0 auto 3rem auto; }
+.center-head-block h3 { font-size: 2.5rem; font-weight: 800; color: var(--primary-slate); margin-bottom: 1rem; }
+
+.pillars-grid-matrix {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2.5rem;
+    align-items: stretch;
+}
+
+.pillar-card {
+    background: var(--bg-white);
+    border: 1px solid rgba(226, 232, 240, 0.8) !important;
+    display: flex;
+    flex-direction: column;
+    height: 100%; 
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(15, 23, 42, 0.01), 0 10px 15px rgba(15, 23, 42, 0.03) !important;
+}
+
+.pillar-card:hover {
+    transform: translateY(-8px) scale(1.01);
+    border-color: rgba(30, 64, 175, 0.3) !important;
+    box-shadow: 0 20px 30px rgba(30, 64, 175, 0.08), 0 0 15px rgba(217, 119, 6, 0.15) !important;
+}
+
+.pillar-card:hover .pillar-image-frame img { transform: scale(1.06); filter: brightness(1.03); }
+
+.pillar-card .pillar-image-frame {
+    width: 100%;
+    height: 220px !important;
+    position: relative;
+    overflow: hidden !important;
+}
+
+.pillar-card .pillar-image-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block !important;
+    transition: all 0.5s ease;
+}
+
+.icon-bubble {
+    position: absolute; top: 1rem; right: 1rem; background-color: var(--bg-white);
+    font-size: 1.3rem; width: 42px; height: 42px; display: flex;
+    align-items: center; justify-content: center; border-radius: 50%;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06); z-index: 10;
+}
+
+/* FIXED BOXES SPACING: Tightened padding vectors to eliminate unnecessary empty gaps */
+.pillar-body-content {
+    padding: 1.5rem 1.5rem 1.75rem 1.5rem; /* Reduced empty padding space */
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.pillar-body-content h4 { font-size: 1.35rem; color: var(--primary-slate); margin-bottom: 0.4rem; font-weight: 700; }
+.purpose-tag-box { margin-bottom: 1rem; height: auto; }
+.tag-label { font-size: 0.85rem; color: var(--accent-blue); background-color: #EFF6FF; padding: 0.25rem 0.6rem; border-radius: 4px; font-weight: 600; }
+.base-desc { margin-bottom: 1.25rem; color: var(--body-dark); font-size: 0.95rem; }
+
+/* Impact Metrics Styling */
+.card-impact-metrics { margin-top: auto; padding-top: 1rem; border-top: 1px dashed var(--border-slate); display: flex; flex-direction: column; gap: 0.6rem; }
+.metric-row { font-size: 0.88rem; color: #1E3A8A; background-color: #EFF6FF; padding: 0.45rem 0.75rem; border-radius: 6px; font-weight: 600; border-left: 3px solid #3B82F6; line-height: 1.4; }
+.benefits-row { font-size: 0.85rem; color: #065F46; background-color: #F0FDF4; padding: 0.45rem 0.75rem; border-radius: 6px; font-weight: 500; border-left: 3px solid #10B981; line-height: 1.4; }
+
+/* 7. Ecosystem Facilities Section - COLOR RESTORATION */
+.facilities-deck { padding: 6rem 0; background-color: var(--bg-white); }
+.facilities-grid-matrix { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+
+.facility-card { 
+    padding: 2.5rem 2rem; 
+    border: 1px solid var(--border-slate); 
+    display: flex; 
+    flex-direction: column; 
+    height: 100%; 
+    border-radius: 12px;
+}
+
+/* FIXED COLORLESS STATE: Re-injected dedicated thematic soft brand background fills */
+.facility-card.f-blue { background-color: #F0F6ff; border-color: #BFDBFE; }
+.facility-card.f-purple { background-color: #FAFAF5; border-color: #E9D5FF; }
+.facility-card.f-amber { background-color: #FFFBEB; border-color: #FDE68A; }
+.facility-card.f-emerald { background-color: #F0FDF4; border-color: #A7F3D0; }
+
+.fac-head { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+
+/* Dynamic Brand Icons Mapping Colors */
+.f-blue .fac-icon { color: #2563EB; font-size: 1.6rem; }
+.f-purple .fac-icon { color: #7C3AED; font-size: 1.6rem; }
+.f-amber .fac-icon { color: #D97706; font-size: 1.6rem; }
+.f-emerald .fac-icon { color: #059669; font-size: 1.6rem; }
+
+.facility-card h4 { font-size: 1.2rem; color: var(--primary-slate); font-weight: 700; }
+.facility-card p { font-size: 0.95rem; color: var(--body-dark); line-height: 1.6; }
+
+/* 8. Green Social Action Impact Canvas */
+.every-action-section { padding: 5rem 0 0 0; background-color: var(--bg-white); }
+.impact-main-title { font-size: 2.5rem; font-weight: 800; color: #1E40AF; margin-bottom: 0.5rem; }
+.impact-quote-text { font-style: italic; color: var(--text-muted); font-size: 1.1rem; font-weight: 500; }
+.alt-badge { background-color: #F0FDF4 !important; color: #16A34A !important; }
+.green-impact-canvas { background: linear-gradient(135deg, #16A34A 0%, #15803D 100%); color: white; padding: 5rem 0; text-align: center; position: relative; }
+.green-canvas-content { max-width: 850px; margin: 0 auto; }
+.green-impact-canvas h3 { font-size: 2.75rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -0.5px; }
+.green-impact-canvas p { font-size: 1.15rem; line-height: 1.8; margin-bottom: 3rem; opacity: 0.95; }
+.green-canvas-actions { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+.btn-canvas-white { background-color: #FFFFFF; color: #15803D; border: none; padding: 0.9rem 2rem; font-weight: 700; font-size: 0.95rem; border-radius: 6px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: var(--transition-fast); }
+.btn-canvas-white:hover { background-color: #F8FAFC; transform: translateY(-3px); box-shadow: 0 8px 20px rgba(0,0,0,0.15); }
+
+/* 9. Premium Compact Corporate Footer Engine */
+.corporate-footer { 
+    background-color: #0A0E17; 
+    color: #94A3B8; 
+    padding: 3.5rem 0 2rem 0; /* Shortened top grid vertical length vectors */
+    font-size: 0.9rem; 
+    border-top: 3px solid var(--accent-blue); 
+}
+
+.footer-layout-box { display: flex; flex-direction: column; }
+.footer-grid-deck { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 3.5rem; padding-bottom: 1.5rem; }
+
+/* BRAND LOGO SCALING: Scaled down from gigantic bounds to elegant navbar equivalent sizing vectors */
+.footer-badge {
+    height: 48px; /* Perfectly downscaled from huge stretched proportions */
+    width: auto;
+    object-fit: contain;
+}
+
+.footer-logo-title-align { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+.footer-brand-meta h4 { color: #FFFFFF; font-size: 1.5rem; font-weight: 800; }
+.footer-motto { color: #38BDF8; font-weight: 700; margin-bottom: 1rem; }
+.footer-legal-copy { line-height: 1.6; color: #94A3B8; font-size: 0.88rem; }
+
+.footer-col-block h5 { color: #FFFFFF; font-size: 1.15rem; font-weight: 700; margin-bottom: 1.25rem; position: relative; }
+.footer-col-block h5::after { content: ''; position: absolute; bottom: -5px; left: 0; width: 30px; height: 2px; background-color: #38BDF8; }
+
+.contact-links-list { list-style: none; }
+.contact-links-list li { margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.75rem; color: #94A3B8; }
+.contact-links-list a { color: #E2E8F0; text-decoration: none; transition: var(--transition-fast); }
+.contact-links-list a:hover { color: #38BDF8; text-decoration: underline; }
+.c-icon { color: #38BDF8; font-size: 1rem; }
+
+.social-info-lbl { font-size: 0.85rem; color: #64748B; margin-bottom: 1rem; font-weight: 600; }
+
+/* BRAND REAL LOGO SHINE MATRIX: Configured real color layouts for Instagram, YT, LinkedIn and Twitter */
+.social-media-links-matrix {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+}
+
+.social-icon-item {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #FFFFFF;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: var(--transition-fast);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+/* Verified authentic, color-accurate global social brand tokens placement */
+.social-icon-item.s-instagram { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }
+.social-icon-item.s-linkedin { background-color: #0077b5; }
+.social-icon-item.s-youtube { background-color: #ff0000; }
+.social-icon-item.s-twitter { background-color: #000000; border: 1px solid #334155; }
+
+.social-icon-item:hover {
+    transform: translateY(-4px);
+    filter: brightness(1.15);
+    box-shadow: 0 8px 15px rgba(56, 189, 248, 0.2);
+}
+
+.footer-compliance-row { display: flex; justify-content: center; padding: 0.75rem 0; }
+.matrix-pill { background-color: #131B2E; color: #E2E8F0; padding: 0.4rem 0.85rem; font-size: 0.75rem; font-weight: 600; border-radius: 4px; border: 1px solid #1E293B; }
+.footer-hashtag-strip { text-align: center; padding: 1rem 0; background-color: #05080F; border-radius: 6px; margin-top: 1rem; border: 1px solid #131B2E; }
+.footer-hashtag-strip p { color: #38BDF8; font-weight: 600; font-size: 0.85rem; letter-spacing: 0.5px; }
+.footer-divider-line { border: none; border-top: 1px solid #131B2E; margin: 2rem 0 1.25rem 0; }
+.footer-bottom-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; font-size: 0.8rem; color: #475569; }
+.footer-dev-credit { font-weight: 600; color: #334155; }
+
+/* 10. High Fluid Device Media Queries Breakpoints */
+@media (max-width: 992px) {
+    .about-grid-matrix { grid-template-columns: 1fr; gap: 3.5rem; }
+    .about-graphic-column { max-width: 550px; margin: 0 auto; }
+    .master-brand-title { font-size: 3.25rem; }
+    .footer-grid-deck { grid-template-columns: 1fr; gap: 2.5rem; }
+}
+
+@media (max-width: 768px) {
+    .header-flex, .strip-flex { flex-direction: column; text-align: center; gap: 1rem; }
+    .navigation-deck ul { flex-direction: column; gap: 0.75rem; }
+    .btn-outline { margin-left: 0; margin-top: 1rem; display: block; }
+    .footer-top-row { flex-direction: column; gap: 2.5rem; }
+    .footer-bottom-bar { flex-direction: column; text-align: center; }
+    .social-media-links-matrix { justify-content: center; }
+}
